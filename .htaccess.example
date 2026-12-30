@@ -1,0 +1,5 @@
+# OPTIONAL security hardening for Apache:
+# Copy these rules into an existing .htaccess, DO NOT replace unrelated rules.
+<FilesMatch "^(smtp_config|smtp_config\.example)\.php$">
+    Require all denied
+</FilesMatch>
