@@ -1,27 +1,33 @@
 <?php
-// Application settings. Set production values in Railway Variables.
+// =====================================================
+// SETTINGS: edit this file only
+// =====================================================
 
+// Store the API key, database connection, stock items and Telegram settings.
 return [
-    'api_key' => getenv('API_KEY') ?: 'CHANGE_ME_LOCAL_API_KEY',
-
+    'api_key' => 'stokKedai2026xQ7mP9',
+    // MySQL database connection details.
     'mysql' => [
-        'host' => getenv('MYSQLHOST') ?: (getenv('DB_HOST') ?: 'localhost'),
-        'port' => getenv('MYSQLPORT') ?: (getenv('DB_PORT') ?: '3306'),
-        'user' => getenv('MYSQLUSER') ?: (getenv('DB_USERNAME') ?: 'root'),
-        'pass' => getenv('MYSQLPASSWORD') ?: (getenv('DB_PASSWORD') ?: ''),
-        'name' => getenv('MYSQLDATABASE') ?: (getenv('DB_DATABASE') ?: 'stockinventory_db'),
+        'host' => 'localhost',
+        'user' => 'root',
+        'pass' => '',
+        'name' => 'stockinventory_db',
     ],
-
+    // Default item names, sensor fields, thresholds and image paths.
     'items' => [
-        ['name' => 'Sugar', 'field' => 'sugar', 'min' => 0.5, 'max' => 5, 'image' => 'images/sugar.png'],
-        ['name' => 'Flour', 'field' => 'flour', 'min' => 0.5, 'max' => 5, 'image' => 'images/flour.png'],
+        ['name' => 'Sugar',       'field' => 'sugar',  'min' => 0.5, 'max' => 5, 'image' => 'images/sugar.png'],
+        ['name' => 'Flour',       'field' => 'flour',  'min' => 0.5, 'max' => 5,'image' => 'images/flour.png'],
         ['name' => 'Cocoa Powder', 'field' => 'cocoa', 'min' => 0.2, 'max' => 5, 'image' => 'images/cocoa powder.png'],
     ],
 
+
+    // Telegram alerts. Leave bot_token empty to turn them off.
+    // chat_ids: your own chat id, a group id (starts with -), or the supplier's id. Add as many as you like.
     'telegram' => [
-        'bot_token' => getenv('TELEGRAM_BOT_TOKEN') ?: '',
-        'chat_ids' => array_values(array_filter(array_map('trim', explode(',', getenv('TELEGRAM_CHAT_IDS') ?: '')))),
+        'bot_token' => '8939208156:AAEaU7TG2AqKWTBWJ7BGNbBxXFdkONdH4go',
+        'chat_ids'  => [1563852093],
     ],
-];
+
+];  
 
 
